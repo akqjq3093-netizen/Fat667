@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>🎰 fat677</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu" onclick="loginAdmin()">ล็อกอิน</div>
+
+<section id="nameSection">
+<h1>🎰 fat677</h1>
+<p>กรุณากรอกชื่อผู้เล่นก่อนเริ่มเกม:</p>
+<input type="text" id="playerNameInput" placeholder="ชื่อผู้เล่น">
+<input type="password" id="playerPasswordInput" placeholder="รหัสผ่าน (local)">
+<button onclick="setPlayerName()">เริ่ม</button>
+</section>
+
+<section id="modeSelection" style="display:none;">
+<p>เลือกโหมด:</p>
+<button onclick="startTrialMode()">โหมดทดลอง</button>
+<button onclick="startRealMode()">โหมดจริง</button>
+</section>
+
+<section id="gameSection" style="display:none;">
+<button onclick="goBack()">🔙 ย้อนกลับ</button>
+<p>จำนวนแต้มที่ต้องเดิมพัน:</p>
+<input type="number" id="betPoints" placeholder="กรอกจำนวนแต้ม" min="1">
+<div id="slotMachineContainer">
+  <div class="slotMachine">
+    <div class="reel" id="reel1"></div>
+    <div class="reel" id="reel2"></div>
+    <div class="reel" id="reel3"></div>
+  </div>
+  <button onclick="spinAdvanced()">หมุน 🎰</button>
+</div>
+
+<div id="result"></div>
+<div id="score"></div>
+
+<h3>💌 เติมเงิน (ซองวอลเล็ตเท่านั้น)</h3>
+<textarea id="reviewInput" placeholder="เขียนรีวิวของคุณที่นี่..."></textarea><br>
+<button onclick="submitReview()">ส่งรีวิว</button>
+
+<h3>💸 ถอนเงิน</h3>
+<input type="number" id="withdrawPoints" placeholder="จำนวนแต้มที่ต้องการถอน" min="1">
+<button onclick="withdraw()">ถอนแต้ม</button>
+
+<h3>📜 ประวัติการเดิมพัน</h3>
+<div id="historyList"></div>
+
+</section>
+
+<section id="adminPanel">
+<h3>🔧 แอดมิน Panel</h3>
+<p><b>รายชื่อผู้เล่นทั้งหมด:</b></p>
+<div id="playerList"></div>
+<hr>
+<p><b>รีวิวทั้งหมด:</b></p>
+<div id="reviewList"></div>
+<hr>
+<p><b>ประวัติการเดิมพันทั้งหมด:</b></p>
+<div id="historyListAdmin"></div>
+<hr>
+<p>จัดการคะแนนผู้เล่น:</p>
+<input type="text" id="adminPlayerName" placeholder="ชื่อผู้เล่น">
+<input type="number" id="pointsGive" placeholder="แต้มที่ให้">
+<button onclick="givePoints()">ให้แต้ม</button>
+</section>
+
+<audio id="spinSound" src="https://www.soundjay.com/misc/sounds/slot-machine-1.mp3"></audio>
+<audio id="winSound" src="https://www.soundjay.com/button/sounds/button-3.mp3"></audio>
+<audio id="loseSound" src="https://www.soundjay.com/button/sounds/button-10.mp3"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
